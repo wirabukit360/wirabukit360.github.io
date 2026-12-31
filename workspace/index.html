@@ -22,7 +22,7 @@
 <div class="grid">
 <section class="card">
 <h2>Gerbang persetujuan F2-02</h2>
-<p>Uji kawalan peringkat komersial selepas persetujuan Alkahfi.</p>
+<p>Uji kawalan peringkat komersial selepas persetujuan Alkahfi Pictures.</p>
 <span id="gateBadge" class="tag wait" role="status">Menunggu kelulusan</span>
 <div class="controls"><button class="btn" id="approve">Simulasi lulus</button><button class="btn secondary danger" id="revoke">Simulasi tarik balik</button></div>
 <p class="hint">Kelulusan di sini hanya demonstrasi, bukan kelulusan projek sebenar.</p>
@@ -41,7 +41,7 @@
 </section>
 <section class="card span">
 <h2>Modul Workspace</h2>
-<div class="modules"><div class="module"><h3>QES</h3><p>Dokumen dalaman, kos operasi dan tanggungjawab. Akses sebenar memerlukan backend selamat.</p></div><div class="module"><h3>Alkahfi</h3><p>Persetujuan komersial dan dokumen kerjasama. Bukti rasmi hanya disimpan di ruang terhad.</p></div><div class="module"><h3>Penaja</h3><p>CRM, susulan dan rekod pembiayaan. Penyegerakan sebenar belum diaktifkan.</p></div></div>
+<div class="modules"><div class="module"><h3>QES</h3><p>Dokumen dalaman, kos operasi dan tanggungjawab. Akses sebenar memerlukan backend selamat.</p></div><div class="module"><h3>Alkahfi Pictures</h3><p>Persetujuan komersial dan dokumen kerjasama. Bukti rasmi hanya disimpan di ruang terhad.</p></div><div class="module"><h3>Penaja</h3><p>CRM, susulan dan rekod pembiayaan. Penyegerakan sebenar belum diaktifkan.</p></div></div>
 </section>
 </div>
 </main>
@@ -61,7 +61,7 @@ function hasEvidence(ref        ) {
 }
 
 function f202Approved(a                                                                   ) {
-  return a.active === true && a.f2_02Status === 'Diluluskan oleh Alkahfi' && hasEvidence(a.f2_02EvidenceRef);
+  return a.active === true && a.f2_02Status === 'Diluluskan oleh Alkahfi Pictures' && hasEvidence(a.f2_02EvidenceRef);
 }
 
 function canRecordF202(u                ) {
@@ -104,7 +104,7 @@ function validateProspectFinance(a              , p                 , isAdmin   
   return null;
 }
 
-const pending=()=>({active:true,f2_02Status:'Menunggu kelulusan Alkahfi',f2_02EvidenceRef:''});
+const pending=()=>({active:true,f2_02Status:'Menunggu kelulusan Alkahfi Pictures',f2_02EvidenceRef:''});
 let gate=pending();
 const initial=()=>[{name:'Calon Contoh A',status:'identified'},{name:'Calon Contoh B',status:'qualified'},{name:'Calon Contoh C',status:'meeting_scheduled'}];
 let prospects=initial();
@@ -134,7 +134,7 @@ function update(){
   row.append(label,select);$('rows').append(row);
  });
 }
-$('approve').addEventListener('click',()=>{gate={active:true,f2_02Status:'Diluluskan oleh Alkahfi',f2_02EvidenceRef:'SIM-APPROVAL-001'};update();message('Gerbang demonstrasi dibuka. Tiada kelulusan sebenar direkodkan.');});
+$('approve').addEventListener('click',()=>{gate={active:true,f2_02Status:'Diluluskan oleh Alkahfi Pictures',f2_02EvidenceRef:'SIM-APPROVAL-001'};update();message('Gerbang demonstrasi dibuka. Tiada kelulusan sebenar direkodkan.');});
 $('revoke').addEventListener('click',()=>{gate=pending();update();message('Gerbang demonstrasi dikunci semula.');});
 $('reset').addEventListener('click',()=>{gate=pending();prospects=initial();update();message('Contoh dikembalikan ke keadaan asal.');});
 update();
